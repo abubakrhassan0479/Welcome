@@ -1,0 +1,104 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Araian Honda Centre</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #07111f;
+  color: white;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.container {
+  width: 90%;
+  max-width: 420px;
+  text-align: center;
+}
+
+h1 {
+  color: #ffffff;
+  font-size: 28px;
+}
+
+input {
+  width: 90%;
+  padding: 15px;
+  border-radius: 12px;
+  border: 1px solid #52647a;
+  background: #13243a;
+  color: white;
+  font-size: 16px;
+  margin-top: 15px;
+}
+
+button {
+  width: 100%;
+  padding: 15px;
+  margin-top: 15px;
+  border: none;
+  border-radius: 12px;
+  background: #e60023;
+  color: white;
+  font-size: 17px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+#result {
+  display: none;
+  margin-top: 25px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h1>Website Search</h1>
+
+  <input
+    type="text"
+    id="search"
+    placeholder="Enter website name"
+  >
+
+  <button onclick="searchWebsite()">Enter</button>
+
+  <div id="result">
+    <button onclick="openWebsite()">
+      Araian Honda Centre
+    </button>
+  </div>
+</div>
+
+<script>
+function searchWebsite() {
+  const name = document.getElementById("search").value.trim();
+
+  if (name !== "") {
+    document.getElementById("result").style.display = "block";
+  }
+}
+
+function openWebsite() {
+  window.location.href = "https://araianho.vercel.app/";
+}
+
+document.getElementById("search").addEventListener("keydown", function(event) {
+  if (event.key === "Enter") {
+    searchWebsite();
+  }
+});
+</script>
+
+</body>
+</html>
